@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  /* Exact Brand Palette */
+  --color-warm: #EDEAE4;
+  --color-ink: #0B0B0B;
+  --color-accent: #D9FF36;
+
+  /* Typography */
+  --font-display: "Anton", Impact, system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-warm);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-warm);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Fluid Uppercase Display Headlines */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 18vw, 18rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Lightweight Pixel-Block Reveal Animation */
+.pixel-cell {
+  transform-origin: center;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.pixel-revealed .pixel-cell {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* Hero Fluffy Atmospheric Clouds */
+@keyframes fluff-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+}
+
+.fluff-blob {
+  animation: fluff-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fluff-blob-delayed {
+  animation: fluff-drift 18s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* MetricsTicker Infinite Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Respect User Motion Preferences Globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pixel-cell,
+  .fluff-blob,
+  .fluff-blob-delayed,
+  .marquee-track {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="tab"] {
+    cursor: none;
+  }
+}
